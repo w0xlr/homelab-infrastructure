@@ -23,3 +23,18 @@ Installed inside a **Studio Trends STLD46** dual 4U rack desk (right bay):
 * **Patch Cables:** Short-run **Cat6a** patch cables linking active keystone ports cleanly into the `UDM-SE` front switch and PoE ports.
 * **Wiring Standard:** Terminated consistently to **TIA/EIA-568B** across all drops and verified for continuity, pair mapping, and link negotiation (`1 Gbps` / `2.5 Gbps` / `PoE`).
 * **Serviceability:** Labeled front patch panel ports by room/endpoint role and maintained a 1U thermal gap below the gateway to prevent heat buildup.
+
+## Power over Ethernet (PoE / PoE+) Port Allocation
+
+Structured patch panel runs terminate into the `UDM-SE` switch ports, with PoE/PoE+ power delivery mapped by endpoint requirement:
+
+| Endpoint | Role / Location | PoE Standard | Switch Port (Current / Planned) | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cisco CP-7841-3PCC** (`Studio Phone`) | VoIP desk phone / studio telephony | **PoE+** (802.3at) | Port 2 (active) | Powered directly over Ethernet; keep on isolated Voice/Telephony VLAN |
+| **UAP-nanoHD** (`nano-HD`) | Bedroom ceiling access point | **PoE** (802.3af) | Port 7 (active) | Fed via patch panel run to bedroom ceiling AP |
+| **UAP-AC-HD** | Living area wall-mounted access point | **PoE+** (802.3at) | Assigned PoE+ port via patch panel | Fed via patch panel run to living room AP |
+| **Non-PoE Endpoints** (`Studio Workstation`, WAN) | Workstation & gateway/ONT link | **None** (Data only) | Port 4 (`Studio Workstation`), Port 9 / SFP+ WAN | Standard `1GbE` / SFP+ data links without PoE |
+
+### Cabling & Power Notes
+* **Patch Panel Pass-Through:** Wall and ceiling drops land on the 24-port Cat6a T568B keystone patch panel and jumper to the `UDM-SE`—PoE/PoE+ power travels straight through standard Cat6a patch leads to the powered device.
+* **PoE Budget & Expansion:** Check total `UDM-SE` PoE wattage draw whenever adding powered devices or re-patching runs, leaving `1U` of open airflow space below the `UDM-SE` in the rack.
