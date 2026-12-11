@@ -1,6 +1,6 @@
 # Structured Cabling & Rack Layout
 
-Physical rack elevation, keystone patch panel termination, and Cat6a patch cabling standards for a compact studio and network rack.
+Physical rack elevation, keystone patch panel termination, PoE/PoE+ power allocation, and Cat6a patch cabling standards for a compact studio and network rack.
 
 ---
 
@@ -19,10 +19,12 @@ Installed inside a **Studio Trends STLD46** dual 4U rack desk (right bay):
 
 ## Cabling & Termination Standards
 
-* **Patch Panel:** Modular 24-port keystone patch panel populated with shielded/unshielded Cat6a keystones for easy port reassignment and maintenance.
+* **Patch Panel:** Modular 24-port keystone patch panel populated with Cat6a keystones for easy port reassignment and maintenance.
 * **Patch Cables:** Short-run **Cat6a** patch cables linking active keystone ports cleanly into the `UDM-SE` front switch and PoE ports.
 * **Wiring Standard:** Terminated consistently to **TIA/EIA-568B** across all drops and verified for continuity, pair mapping, and link negotiation (`1 Gbps` / `2.5 Gbps` / `PoE`).
 * **Serviceability:** Labeled front patch panel ports by room/endpoint role and maintained a 1U thermal gap below the gateway to prevent heat buildup.
+
+---
 
 ## Power over Ethernet (PoE / PoE+) Port Allocation
 
@@ -39,3 +41,9 @@ Structured patch panel runs terminate into the `UDM-SE` switch ports, with PoE/P
 * **Patch Panel Pass-Through:** Wall and ceiling drops land on the 24-port Cat6a T568B keystone patch panel and jumper to the `UDM-SE`—PoE/PoE+ power travels straight through standard Cat6a patch leads to hardwired powered devices.
 * **Local Injector vs. Rack PoE Budget:** Because the `UAP-AC-HD` operates in wireless mesh mode and takes power from its own local PoE injector, it does not consume `UDM-SE` switch port capacity or rack PoE power budget.
 * **Thermal & Expansion Spacing:** Keep `1U` of open airflow space below the `UDM-SE` in the rack and verify PoE wattage draw whenever adding new wired powered devices.
+
+---
+
+## Sanitization Notice
+
+All IP subnets, port mappings, and hardware identifiers in this document are sanitized or representative references. Public IP addresses, MAC addresses, serial numbers, and credentials are excluded.
