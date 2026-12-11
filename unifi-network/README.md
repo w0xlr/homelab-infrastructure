@@ -8,8 +8,8 @@ Design documentation, VLAN segmentation strategy, firewall/content-filter troubl
 
 * **Gateway & Controller:** Ubiquiti UniFi Dream Machine Special Edition (`UDM-SE`)
 * **Access Points:**
-  * `UAP-AC-HD` (vertically wall-mounted in main living area)
-  * `UAP-nanoHD` (ceiling-mounted in bedroom)
+  * `UAP-nanoHD` (ceiling-mounted in bedroom, wired PoE)
+  * `UAP-AC-HD` (vertically wall-mounted in main living area, local PoE injector with wireless mesh uplink)
 * **WAN Delivery (Current):** AT&T Fiber gateway with onboard Wi-Fi radios disabled, feeding the `UDM-SE` WAN interface
 * **WAN Delivery (Planned):** Direct fiber termination into the `UDM-SE` SFP+ WAN port via an **XGSPON SFP+ transceiver** programmed with gateway authentication parameters, eliminating the ISP residential gateway
 
@@ -38,9 +38,10 @@ flowchart LR
         V_GUEST["Guest<br/>(Client Isolation)"]
     end
 
-    subgraph WIRELESS["Wireless Access Points"]
-        AP_HD["UAP-AC-HD<br/>(Living Area, Wall-Mounted)"]
-        AP_NANO["UAP-nanoHD<br/>(Bedroom, Ceiling-Mounted)"]
+    subgraph WIRELESS["Wireless Access Points & Power"]
+        AP_NANO["UAP-nanoHD<br/>(Bedroom, Ceiling-Mounted, Wired PoE)"]
+        INJ_HD["Local PoE Injector<br/>(Living Area / Remote End)"]
+        AP_HD["UAP-AC-HD<br/>(Living Area, Wall-Mounted, Meshed)"]
     end
 
     subgraph TELEPHONY["VoIP & Hybrid Audio"]
@@ -60,8 +61,10 @@ flowchart LR
     UDM --> V_TV
     UDM --> V_GUEST
 
-    PP --> AP_HD
-    PP --> AP_NANO
+    PP -->|"Wired PoE"| AP_NANO
+    INJ_HD -->|"Local PoE Power"| AP_HD
+    AP_NANO <-.->|"Wireless Mesh Uplink"| AP_HD
+
     AP_HD -.->|"SSIDs mapped to VLANs"| V_MGMT
     AP_HD -.-> V_IOT
     AP_HD -.-> V_TV
