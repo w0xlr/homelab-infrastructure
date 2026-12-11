@@ -15,59 +15,6 @@ Design documentation, VLAN segmentation strategy, firewall/content-filter troubl
 
 ---
 
-## VLAN Segmentation Strategy
-
-Traffic is segmented into five isolated virtual networks using RFC 5737 documentation subnets as placeholders:
-
-| VLAN Name | Purpose | Example Subnet | Isolation & Policy Notes |
-| :--- | :--- | :--- | :--- |
-| **Management / Trusted** | Network infrastructure, workstations, studio gear | `192.0.2.0/24` | Full inter-VLAN management access; restricted from untrusted ingress |
-| **VoIP / Telephony** | Cisco CP-7841-3PCC desk phone & VoIP.ms SIP trunk | `198.51.100.0/24` | Isolated from general LAN/IoT; prioritized for low-jitter SIP/RTP traffic |
-| **IoT** | Smart home devices, Amazon Echo / Alexa hardware | `203.0.113.0/24` | Blocked from initiating sessions to Trusted/Management; scoped internet access |
-| **TV-Net** | Streaming sticks, smart TVs, media players | `192.0.2.128/25` | Isolated from Trusted LAN; excluded from strict content filtering to prevent DRM/CDN breakage |
-| **Guest / Untrusted** | Visitor devices and mobile endpoints | `198.51.100.128/25` | Client isolation enabled; internet-only access |
-
----
-
-## Security Hardening & Troubleshooting Fixes
-
-Iterative firewall and policy audits resolved several real-world conflicts between strict security rules and everyday device functionality:
-
-### 1. Amazon Alexa / Echo Connectivity Fix
-* **Symptom:** Broad outbound/inter-VLAN restrictions and overly aggressive DNS/content filtering disrupted Amazon Echo voice processing and cloud control.
-* **Resolution:** Audited active firewall drop logs to isolate the exact rule blocking required AWS/Alexa endpoints, narrowed the rule scope so IoT devices remain isolated from internal VLANs without breaking required cloud API traffic, and verified consistent voice response.
-
-### 2. Streaming Media Compatibility (`TV-Net`)
-* **Symptom:** Enabling network-wide content filtering broke authentication and video playback across multiple streaming services.
-* **Resolution:** Removed the `TV-Net` VLAN from the strict content-filter profile while maintaining full Layer 2/Layer 3 isolation between `TV-Net` and internal management/workstation networks.
-
-### 3. Preventing Mobile Content-Filter & DNS Bypasses (iOS)
-* **Symptom:** iPhones could bypass local DNS enforcement and content filtering using iCloud Private Relay, encrypted DNS (DoH/DoT), or alternate DNS resolvers.
-* **Resolution:**
-  * Blocked outbound DNS (`TCP/UDP 53`) and DNS-over-TLS (`TCP 853`) to external resolvers, redirecting or forcing queries through the `UDM-SE` gateway.
-  * Blocked Apple iCloud Private Relay canary domains (`mask.icloud.com`, `mask-h2.icloud.com`) via DNS/content policy so iOS devices fall back to standard local DNS resolution.
-  * Enabled **MAC Address Randomization / Private Wi-Fi Address** tracking awareness and enforced consistent VLAN assignment per SSID.
-
-### 4. Remote Access & Inbound Attack Surface Reduction
-* **Teleport VPN:** Kept UniFi **Teleport** active for zero-config, encrypted remote access into the home network without exposing static management ports.
-* **Inbound Port `443` Audit:** Audited external port exposure and confirmed the UniFi iOS mobile app manages the `UDM-SE` via UniFi cloud/relay authentication rather than requiring open inbound `TCP 443` on the WAN interface, allowing unnecessary inbound `443` rules to be closed.
-
----
-
-## Planned Upgrade: AT&T Gateway Bypass (XGSPON SFP+)
-
-To eliminate double-NAT, remove an unnecessary hardware hop, and reduce rack heat/power draw, the ISP residential gateway is scheduled for full removal:
-
-1. **Transceiver Prep:** Program an **XGSPON SFP+ ONT transceiver** with the required serial number, SLID/PLOAM, and 802.1X/EAP authentication parameters extracted from the ISP gateway (stored offline; omitted from this repository).
-2. **Physical Cutover:** Move the incoming fiber drop directly into the XGSPON SFP+ module seated in the `UDM-SE` WAN SFP+ port (`Port 10`).
-3. **Verification:** Confirm PON link state (`O5` operational status), verify public WAN IP assignment directly on the `UDM-SE`, test Teleport VPN reconnection, and validate outbound VoIP registration with VoIP.ms.
-
----
-
-## Sanitization Notice
-
-All IP subnets, port mappings, and hardware identifiers in this document are sanitized placeholders. Public IP addresses, MAC addresses, serial numbers, 802.1X certificates, and VPN keys are excluded.
-
 ## Network Topology Overview
 
 ```mermaid
@@ -125,3 +72,59 @@ flowchart LR
     V_VOIP -->|"PoE + Voice VLAN"| PHONE
     PHONE <-->|"Audio Interface"| PBX
     PBX <-->|"Send / Receive Audio"| MIXER
+```
+
+---
+
+## VLAN Segmentation Strategy
+
+Traffic is segmented into five isolated virtual networks using RFC 5737 documentation subnets as placeholders:
+
+| VLAN Name | Purpose | Example Subnet | Isolation & Policy Notes |
+| :--- | :--- | :--- | :--- |
+| **Management / Trusted** | Network infrastructure, workstations, studio gear | `192.0.2.0/24` | Full inter-VLAN management access; restricted from untrusted ingress |
+| **VoIP / Telephony** | Cisco CP-7841-3PCC desk phone & VoIP.ms SIP trunk | `198.51.100.0/24` | Isolated from general LAN/IoT; prioritized for low-jitter SIP/RTP traffic |
+| **IoT** | Smart home devices, Amazon Echo / Alexa hardware | `203.0.113.0/24` | Blocked from initiating sessions to Trusted/Management; scoped internet access |
+| **TV-Net** | Streaming sticks, smart TVs, media players | `192.0.2.128/25` | Isolated from Trusted LAN; excluded from strict content filtering to prevent DRM/CDN breakage |
+| **Guest / Untrusted** | Visitor devices and mobile endpoints | `198.51.100.128/25` | Client isolation enabled; internet-only access |
+
+---
+
+## Security Hardening & Troubleshooting Fixes
+
+Iterative firewall and policy audits resolved several real-world conflicts between strict security rules and everyday device functionality:
+
+### 1. Amazon Alexa / Echo Connectivity Fix
+* **Symptom:** Broad outbound/inter-VLAN restrictions and overly aggressive DNS/content filtering disrupted Amazon Echo voice processing and cloud control.
+* **Resolution:** Audited active firewall drop logs to isolate the exact rule blocking required AWS/Alexa endpoints, narrowed the rule scope so IoT devices remain isolated from internal VLANs without breaking required cloud API traffic, and verified consistent voice response.
+
+### 2. Streaming Media Compatibility (`TV-Net`)
+* **Symptom:** Enabling network-wide content filtering broke authentication and video playback across multiple streaming services.
+* **Resolution:** Removed the `TV-Net` VLAN from the strict content-filter profile while maintaining full Layer 2/Layer 3 isolation between `TV-Net` and internal management/workstation networks.
+
+### 3. Preventing Mobile Content-Filter & DNS Bypasses (iOS)
+* **Symptom:** iPhones could bypass local DNS enforcement and content filtering using iCloud Private Relay, encrypted DNS (DoH/DoT), or alternate DNS resolvers.
+* **Resolution:**
+  * Blocked outbound DNS (`TCP/UDP 53`) and DNS-over-TLS (`TCP 853`) to external resolvers, redirecting or forcing queries through the `UDM-SE` gateway.
+  * Blocked Apple iCloud Private Relay canary domains (`mask.icloud.com`, `mask-h2.icloud.com`) via DNS/content policy so iOS devices fall back to standard local DNS resolution.
+  * Enabled **MAC Address Randomization / Private Wi-Fi Address** tracking awareness and enforced consistent VLAN assignment per SSID.
+
+### 4. Remote Access & Inbound Attack Surface Reduction
+* **Teleport VPN:** Kept UniFi **Teleport** active for zero-config, encrypted remote access into the home network without exposing static management ports.
+* **Inbound Port `443` Audit:** Audited external port exposure and confirmed the UniFi iOS mobile app manages the `UDM-SE` via UniFi cloud/relay authentication rather than requiring open inbound `TCP 443` on the WAN interface, allowing unnecessary inbound `443` rules to be closed.
+
+---
+
+## Planned Upgrade: AT&T Gateway Bypass (XGSPON SFP+)
+
+To eliminate double-NAT, remove an unnecessary hardware hop, and reduce rack heat/power draw, the ISP residential gateway is scheduled for full removal:
+
+1. **Transceiver Prep:** Program an **XGSPON SFP+ ONT transceiver** with the required serial number, SLID/PLOAM, and 802.1X/EAP authentication parameters extracted from the ISP gateway (stored offline; omitted from this repository).
+2. **Physical Cutover:** Move the incoming fiber drop directly into the XGSPON SFP+ module seated in the `UDM-SE` WAN SFP+ port (`Port 10`).
+3. **Verification:** Confirm PON link state (`O5` operational status), verify public WAN IP assignment directly on the `UDM-SE`, test Teleport VPN reconnection, and validate outbound VoIP registration with VoIP.ms.
+
+---
+
+## Sanitization Notice
+
+All IP subnets, port mappings, and hardware identifiers in this document are sanitized placeholders. Public IP addresses, MAC addresses, serial numbers, 802.1X certificates, and VPN keys are excluded.
