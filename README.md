@@ -1,4 +1,3 @@
-# homelab-infrastructure
 # Homelab & Infrastructure Portfolio
 
 Documentation, architecture notes, and sanitized configuration guides from building and maintaining a home network, VoIP system, structured cabling rack, and upgraded workstation.
