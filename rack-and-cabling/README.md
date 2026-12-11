@@ -30,12 +30,13 @@ Installed inside a **Studio Trends STLD46** dual 4U rack desk (right bay):
 
 Structured patch panel runs terminate into the `UDM-SE` switch ports, with PoE/PoE+ power delivery mapped by endpoint requirement:
 
-| Endpoint | Role / Location | PoE Standard | Switch Port (Current / Planned) | Notes |
+| Port Name | Endpoint / Role | PoE Standard | Switch Port (Current / Planned) | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cisco CP-7841-3PCC** (`Studio Phone`) | VoIP desk phone / studio telephony | **PoE+** (802.3at) | Port 2 (active) | Powered directly over Ethernet; keep on isolated Voice/Telephony VLAN |
-| **UAP-nanoHD** (`nano-HD`) | Bedroom ceiling access point | **PoE** (802.3af) | Port 7 (active) | Fed via patch panel run to bedroom ceiling AP |
-| **UAP-AC-HD** | Living area wall-mounted access point | **PoE+** (802.3at) | *Not on UDM-SE port (Wireless Mesh)* | Powered locally via PoE injector at the far end of the house; meshed wirelessly rather than hardwired to the rack |
-| **Non-PoE Endpoints** (`Studio Workstation`, WAN) | Workstation & gateway/ONT link | **None** (Data only) | Port 4 (`Studio Workstation`), Port 9 / SFP+ WAN | Standard `1GbE` / SFP+ data links without PoE |
+| **Studio Phone** | Cisco CP-7841-3PCC (VoIP desk phone / studio telephony) | **PoE+** (802.3at) | Port 2 (active) | Powered directly over Ethernet; keep on isolated Voice/Telephony VLAN |
+| **Bedroom nano-HD** | UAP-nanoHD (Bedroom ceiling access point) | **PoE** (802.3af) | Port 7 (active) | Fed via patch panel run to bedroom ceiling AP |
+| *(Not on switch port)* | UAP-AC-HD (Living area wall-mounted access point) | **PoE+** (802.3at) | *Wireless Mesh (Local PoE Injector)* | Powered locally via PoE injector at the far end of the house; meshed wirelessly rather than hardwired to the rack |
+| **Studio Workstation** | Desktop workstation (Management / Trusted LAN) | **None** (Data only) | Port 4 (active) | Standard `1GbE` data link (`PoE` off) |
+| **AT&T Fiber** | ISP gateway / planned XGSPON SFP+ WAN link | **None** (Data only) | Port 9 (current) / SFP+ WAN (planned) | Current `1GbE` WAN handoff prior to direct SFP+ bypass |
 
 ### Cabling & Power Notes
 * **Patch Panel Pass-Through:** Wall and ceiling drops land on the 24-port Cat6a T568B keystone patch panel and jumper to the `UDM-SE`—PoE/PoE+ power travels straight through standard Cat6a patch leads to hardwired powered devices.
