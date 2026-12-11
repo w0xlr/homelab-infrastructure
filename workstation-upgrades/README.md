@@ -10,7 +10,7 @@ Component-level hardware upgrade log, thermal/power verification, and OS deploym
 | :--- | :--- | :--- |
 | **Processor (CPU)** | Intel i5-8400 | **Intel Core i7-9700** (8 cores / 8 threads, up to 4.70 GHz, 65W TDP) |
 | **Memory (RAM)** | 8 GB DDR4 (single module) | **24 GB DDR4** (8 GB existing + 16 GB added module) |
-| **Primary Storage** | 1TB HDD | **Seagate IronWolf 525 500 GB NVMe M.2 SSD** 1TB HDD |
+| **Primary Storage** | 1TB HDD | **Seagate IronWolf 525 500 GB NVMe M.2 SSD** (1524GB combined storage; 500GB NVMe and existing 1TB HDD) |
 | **Graphics (GPU)** | Integrated UHD Graphics | **NVIDIA Quadro P400** (low-profile workstation GPU) |
 | **Operating System** | OEM Windows 10 Home | **Windows 11 Pro** (clean installation on NVMe) |
 
