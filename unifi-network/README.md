@@ -67,3 +67,61 @@ To eliminate double-NAT, remove an unnecessary hardware hop, and reduce rack hea
 ## Sanitization Notice
 
 All IP subnets, port mappings, and hardware identifiers in this document are sanitized placeholders. Public IP addresses, MAC addresses, serial numbers, 802.1X certificates, and VPN keys are excluded.
+
+## Network Topology Overview
+
+```mermaid
+flowchart LR
+    subgraph WAN["WAN / Fiber Edge"]
+        ISP["Fiber Drop / ISP"]
+        XGSPON["XGSPON SFP+ Transceiver<br/>(Planned Direct WAN Bypass)"]
+        VOIPMS["VoIP.ms SIP Trunk<br/>(Cloud POP)"]
+    end
+
+    subgraph CORE["Core Gateway & Cabling"]
+        PP["24-Port Cat6a<br/>Keystone Patch Panel"]
+        UDM["UniFi Dream Machine SE<br/>(UDM-SE Gateway & Switch)"]
+    end
+
+    subgraph VLANS["Segmented VLANs"]
+        V_MGMT["Management / Trusted<br/>(Workstation, Studio, Remote Access)"]
+        V_VOIP["VoIP / Telephony<br/>(Isolated Voice VLAN)"]
+        V_IOT["IoT<br/>(Smart Home / Alexa)"]
+        V_TV["TV-Net<br/>(Streaming / Media)"]
+        V_GUEST["Guest<br/>(Client Isolation)"]
+    end
+
+    subgraph WIRELESS["Wireless Access Points"]
+        AP_HD["UAP-AC-HD<br/>(Living Area, Wall-Mounted)"]
+        AP_NANO["UAP-nanoHD<br/>(Bedroom, Ceiling-Mounted)"]
+    end
+
+    subgraph TELEPHONY["VoIP & Hybrid Audio"]
+        PHONE["Cisco CP-7841-3PCC<br/>(PoE Desk Phone)"]
+        PBX["JK Audio Innkeeper PBXport<br/>(Telephone Hybrid)"]
+        MIXER["Studio Mixer / Broadcast Chain"]
+    end
+
+    ISP --> XGSPON
+    XGSPON -->|"SFP+ WAN"| UDM
+    UDM <-->|"SIP / RTP over WAN"| VOIPMS
+
+    PP <-->|"Cat6a Patch / PoE"| UDM
+    UDM --> V_MGMT
+    UDM --> V_VOIP
+    UDM --> V_IOT
+    UDM --> V_TV
+    UDM --> V_GUEST
+
+    PP --> AP_HD
+    PP --> AP_NANO
+    AP_HD -.->|"SSIDs mapped to VLANs"| V_MGMT
+    AP_HD -.-> V_IOT
+    AP_HD -.-> V_TV
+    AP_HD -.-> V_GUEST
+    AP_NANO -.-> V_MGMT
+    AP_NANO -.-> V_IOT
+
+    V_VOIP -->|"PoE + Voice VLAN"| PHONE
+    PHONE <-->|"Audio Interface"| PBX
+    PBX <-->|"Send / Receive Audio"| MIXER
