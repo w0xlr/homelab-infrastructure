@@ -9,7 +9,7 @@ Component-level hardware upgrade log, thermal/power verification, and OS deploym
 | Subsystem | Original Stock Spec | Upgraded Configuration |
 | :--- | :--- | :--- |
 | **Processor (CPU)** | OEM base processor | **Intel Core i7-9700** (8 cores / 8 threads, up to 4.70 GHz, 65W TDP) |
-| **Memory (RAM)** | 8 GB DDR4 (single module) | **24 GB+ DDR4** (added 16 GB DDR4 module) |
+| **Memory (RAM)** | 8 GB DDR4 (single module) | **24 GB DDR4** (added 16 GB DDR4 module) |
 | **Primary Storage** | OEM storage | **Seagate IronWolf 525 500 GB NVMe M.2 SSD** |
 | **Graphics (GPU)** | Integrated UHD Graphics | **NVIDIA Quadro P400** (multi-display workstation output) |
 | **Operating System** | OEM Windows 10 Home | **Windows 11 Pro** (clean installation on NVMe) |
