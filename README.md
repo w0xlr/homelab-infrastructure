@@ -8,6 +8,7 @@ Documentation, architecture notes, and sanitized configuration guides from build
 - **[VoIP Telephony (Cisco CP-7841-3PCC + VoIP.ms)](./voip-telephony/)**: SIP sub-account provisioning, audio codec tuning, E911 validation, and studio hybrid integration.
 - **[Structured Cabling & Rack Layout](./rack-and-cabling/)**: Rack elevation planning, 24-port Cat6a keystone patch panel termination, and structured cabling standards.
 - **[Workstation Hardware Upgrade (HP Pavilion 590-p0066)](./workstation-upgrades/)**: Intel Core i7-9700 CPU swap, 24 GB DDR4 memory configuration, NVIDIA Quadro P400 installation, and 500 GB Seagate IronWolf NVMe SSD + 1 TB HDD storage setup on Windows 11 Pro.
+* **[Active Directory and Windows Virtualization Lab](./lab.local/active-directory/README.md)** — Hyper-V virtualization lab featuring a Windows Server 2025 Active Directory domain controller (`lab.local`), integrated DNS, Organizational Units, Group Policy testing, and a domain-joined Windows 11 Enterprise client.
 
 ## Technical Skills Demonstrated
 
@@ -15,6 +16,7 @@ Documentation, architecture notes, and sanitized configuration guides from build
 - **Voice & Telephony:** SIP registration and NAT traversal on VoIP.ms, Cisco 3PCC endpoint provisioning, codec selection, and broadcast hybrid audio routing.
 - **Structured Cabling & Rack Integration:** Patch panel port organization, Cat6a termination/patch layout, and thermal/airflow spacing in an equipment rack.
 - **Workstation Hardware & OS Deployment:** Desktop CPU, RAM, NVMe/HDD storage, and low-profile GPU upgrades with thermal verification and clean Windows 11 Pro setup.
+* **Active Directory & Windows Virtualization:** Deployed a Windows Server 2025 Active Directory Domain Services (AD DS) domain controller (`lab.local`) and domain-joined Windows 11 Enterprise client in Hyper-V, configuring integrated DNS, Organizational Units (OUs), user/group administration, and baseline Group Policy Objects (GPOs).
 
 ## Sanitization Note
 
